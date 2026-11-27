@@ -1,5 +1,8 @@
+import ScreenshotCarousel from "./screenshot-carousel";
+
 const repository = "https://github.com/Face-works/nativium";
 const releases = repository + "/releases";
+const directDownloadUrl = null;
 
 export default function Home() {
   return (
@@ -22,10 +25,7 @@ export default function Home() {
               <a className="button" href={repository}>View on GitHub</a>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="orbit"><div className="orbit-inner" /></div>
-            <div className="browser-art"><div className="browser-bar"><i /><i /><i /></div><div className="browser-center"><span>N</span></div></div>
-          </div>
+          <ScreenshotCarousel />
         </section>
         <section id="about" className="section-spacing" aria-labelledby="about-title">
           <h2 id="about-title">About Nativium</h2>
@@ -36,7 +36,15 @@ export default function Home() {
         </section>
         <section id="download" className="download section-spacing" aria-labelledby="download-title">
           <div><h2 id="download-title">Get Nativium</h2><p>Check GitHub Releases for available builds and release notes.</p></div>
-          <a className="button primary" href={releases}>View releases</a>
+          <div className="download-actions">
+            <div>
+              <a className="button primary" href={releases}>View releases</a>
+              {directDownloadUrl
+                ? <a className="button" href={directDownloadUrl}>Direct Download</a>
+                : <button className="button" type="button" disabled>Direct Download</button>}
+            </div>
+            {!directDownloadUrl && <p>Direct download coming soon.</p>}
+          </div>
         </section>
       </main>
       <footer>
