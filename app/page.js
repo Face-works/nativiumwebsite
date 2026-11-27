@@ -1,4 +1,5 @@
 import ScreenshotCarousel from "./screenshot-carousel";
+import Image from "next/image";
 
 const repository = "https://github.com/Face-works/nativium";
 const releases = repository + "/releases";
@@ -9,9 +10,9 @@ export default function Home() {
     <div className="shell">
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="topbar">
-        <a className="brand" href="#" aria-label="Nativium home"><span className="mark" aria-hidden="true">N</span> nativium</a>
+        <a className="brand" href="#" aria-label="Nativium home"><Image className="brand-face" src="/face.png" width={30} height={30} alt="" unoptimized /> nativium</a>
         <nav aria-label="Main navigation">
-          <a href="#about">About</a><a href="#download">Download</a><a href={repository}>GitHub</a>
+          <a href={repository}>GitHub</a>
         </nav>
       </header>
       <main id="main" tabIndex={-1}>
@@ -49,7 +50,7 @@ export default function Home() {
       </main>
       <footer>
         <a className="brand" href="https://faceworks.dev">Built by Faceworks</a>
-        <div className="footer-links"><a href={repository}>Browser repository</a></div>
+        <span className="footer-links">Copyright 2026</span>
       </footer>
     </div>
   );

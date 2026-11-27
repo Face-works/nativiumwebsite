@@ -51,11 +51,19 @@ export default function ScreenshotCarousel() {
         move(event.key === "ArrowLeft" ? -1 : 1);
       }}
     >
-      <button className="gallery-play" type="button" onClick={() => setPlaying(!playing)}>
-        {playing ? "Pause autoplay" : "Play slideshow"}
-      </button>
       <div
         className="gallery-stage"
+        onPointerMove={(event) => {
+          if (event.pointerType !== "mouse") return;
+          const stage = event.currentTarget;
+          const bounds = stage.getBoundingClientRect();
+          stage.style.setProperty("--glow-x", `${event.clientX - bounds.left}px`);
+          stage.style.setProperty("--glow-y", `${event.clientY - bounds.top}px`);
+        }}
+        onPointerLeave={(event) => {
+          event.currentTarget.style.removeProperty("--glow-x");
+          event.currentTarget.style.removeProperty("--glow-y");
+        }}
         onPointerDown={(event) => {
           if (!event.isPrimary || event.button !== 0) return;
           gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
@@ -92,6 +100,9 @@ export default function ScreenshotCarousel() {
         <button type="button" onClick={() => move(-1)} aria-label="Previous screenshot">‹</button>
         <p aria-live={playing && !hovered && !focused ? "off" : "polite"}>{screenshots[active][1]}</p>
         <button type="button" onClick={() => move(1)} aria-label="Next screenshot">›</button>
+      </div>
+      <div className="gallery-progress" aria-hidden="true">
+        {playing && !hovered && !focused && <span key={active} />}
       </div>
     </section>
   );
